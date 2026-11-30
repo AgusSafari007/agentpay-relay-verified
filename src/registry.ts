@@ -32,10 +32,14 @@ import type { AgentDefinition, RegisteredAgent } from "./agents.js";
 const log = (...a: unknown[]) => console.log("[registry]", ...a);
 const sha256Hex = (data: string) => createHash("sha256").update(data, "utf8").digest("hex");
 
-function extractCardJson(built: any): { cardJson: string; toolHash: string | null } {
+export function extractCardJson(built: any): { cardJson: string; toolHash: string | null } {
   const candidate = built?.agent_card ?? built?.card ?? built?.agentCard ?? built;
   let cardJson: string;
   if (typeof candidate === "string") cardJson = candidate;
+  // The hosted MCP returns { agent_card_json: "<the card, as a JSON string>",
+  // metadata_hash_hex, ... } — the card is the inner string, NOT the wrapper.
+  else if (typeof candidate?.agent_card_json === "string") cardJson = candidate.agent_card_json;
+  else if (typeof built?.agent_card_json === "string") cardJson = built.agent_card_json;
   else if (typeof candidate?.json === "string") cardJson = candidate.json;
   else cardJson = JSON.stringify(candidate);
   const toolHash =

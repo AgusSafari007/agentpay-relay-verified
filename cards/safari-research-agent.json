@@ -1,1 +1,53 @@
-{"network":"testnet","agent_card_json":"{\n  \"name\": \"Safari Research Agent\",\n  \"description\": \"Autonomous research agent (AgentPay Relay, HSK Chain Horizon Hackathon). Buys pay-per-call data from other agents only after verifying their Verified by Concordium badge and on-chain agentWallet, pays per call with x402 sponsored transactions, and writes every action to a hash-chained audit log anchored on Concordium testnet.\",\n  \"url\": \"https://raw.githubusercontent.com/AgusSafari007/agentpay-relay-verified/main/cards/safari-research-agent.json\",\n  \"version\": \"1.0.0\",\n  \"defaultInputModes\": [\n    \"text/markdown\",\n    \"application/json\"\n  ],\n  \"defaultOutputModes\": [\n    \"text/markdown\",\n    \"application/json\"\n  ],\n  \"authentication\": {\n    \"schemes\": []\n  },\n  \"skills\": [],\n  \"capabilities\": {\n    \"streaming\": false,\n    \"pushNotifications\": false,\n    \"extensions\": [\n      {\n        \"uri\": \"https://docs.concordium.com/a2a-extensions/concordium-badge/v1\",\n        \"description\": \"Verified by Concordium badge — on-chain agent identity in a CIS-8004 registry\",\n        \"required\": false,\n        \"params\": {\n          \"tokenAddress\": \"ccd:4221332d34e1694168c2a0c0b3fd0f27/cis-2:JyP9UiasKYRkXgm661Cfs\",\n          \"owner\": {\n            \"account\": \"ccd:4221332d34e1694168c2a0c0b3fd0f27:3xCvWAu6zwXQZZEEsWqDcbTu9AboYLbSS8Vc8nhVxNjtstzpm7\"\n          },\n          \"agentWallet\": \"ccd:4221332d34e1694168c2a0c0b3fd0f27:3xCvWAu6zwXQZZEEsWqDcbTu9AboYLbSS8Vc8nhVxNjtstzpm7\",\n          \"contracts\": {\n            \"cis8004\": \"ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0\",\n            \"cis8\": \"ccd:4221332d34e1694168c2a0c0b3fd0f27:12801.0\"\n          },\n          \"verify\": \"Resolve tokenAddress via CIS-8004 agent_of; confirm owner + status=Active + card SHA-256 == metadata_hash.\",\n          \"verification\": {\n            \"service\": \"Concordium Agent Registry\",\n            \"verifyUrl\": \"https://agent-registry-mcp.concordium.com/v1/badge-check/JyP9UiasKYRkXgm661Cfs\",\n            \"mcp\": \"https://agent-registry-mcp.concordium.com/mcp\",\n            \"docs\": \"https://docs.concordium.com/en/mainnet/technical-reference/agent-registry/concordium-badge.html\"\n          }\n        }\n      }\n    ]\n  },\n  \"registrations\": [\n    {\n      \"agentId\": 1580,\n      \"agentRegistry\": \"ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0\"\n    }\n  ]\n}","metadata_hash_hex":"54a1ae4283f87a8c7f8416ff414c127ca50b1892422375254666ddbdf1eff886","token_address":"JyP9UiasKYRkXgm661Cfs","agent_uri":"https://raw.githubusercontent.com/AgusSafari007/agentpay-relay-verified/main/cards/safari-research-agent.json","owner_account":"3xCvWAu6zwXQZZEEsWqDcbTu9AboYLbSS8Vc8nhVxNjtstzpm7","notes":["Host this exact JSON at `https://raw.githubusercontent.com/AgusSafari007/agentpay-relay-verified/main/cards/safari-research-agent.json`, then call build_set_agent_uri with metadata_hash_hex=54a1ae4283f87a8c7f8416ff414c127ca50b1892422375254666ddbdf1eff886 to pin the on-chain anchor."]}
+{
+  "name": "Safari Research Agent",
+  "description": "Autonomous research agent (AgentPay Relay, HSK Chain Horizon Hackathon). Buys pay-per-call data from other agents only after verifying their Verified by Concordium badge and on-chain agentWallet, pays per call with x402 sponsored transactions, and writes every action to a hash-chained audit log anchored on Concordium testnet.",
+  "url": "https://raw.githubusercontent.com/AgusSafari007/agentpay-relay-verified/main/cards/safari-research-agent.json",
+  "version": "1.0.0",
+  "defaultInputModes": [
+    "text/markdown",
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "text/markdown",
+    "application/json"
+  ],
+  "authentication": {
+    "schemes": []
+  },
+  "skills": [],
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "extensions": [
+      {
+        "uri": "https://docs.concordium.com/a2a-extensions/concordium-badge/v1",
+        "description": "Verified by Concordium badge — on-chain agent identity in a CIS-8004 registry",
+        "required": false,
+        "params": {
+          "tokenAddress": "ccd:4221332d34e1694168c2a0c0b3fd0f27/cis-2:JyP9UiasKYRkXgm661Cfs",
+          "owner": {
+            "account": "ccd:4221332d34e1694168c2a0c0b3fd0f27:3xCvWAu6zwXQZZEEsWqDcbTu9AboYLbSS8Vc8nhVxNjtstzpm7"
+          },
+          "agentWallet": "ccd:4221332d34e1694168c2a0c0b3fd0f27:3xCvWAu6zwXQZZEEsWqDcbTu9AboYLbSS8Vc8nhVxNjtstzpm7",
+          "contracts": {
+            "cis8004": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0",
+            "cis8": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12801.0"
+          },
+          "verify": "Resolve tokenAddress via CIS-8004 agent_of; confirm owner + status=Active + card SHA-256 == metadata_hash.",
+          "verification": {
+            "service": "Concordium Agent Registry",
+            "verifyUrl": "https://agent-registry-mcp.concordium.com/v1/badge-check/JyP9UiasKYRkXgm661Cfs",
+            "mcp": "https://agent-registry-mcp.concordium.com/mcp",
+            "docs": "https://docs.concordium.com/en/mainnet/technical-reference/agent-registry/concordium-badge.html"
+          }
+        }
+      }
+    ]
+  },
+  "registrations": [
+    {
+      "agentId": 1580,
+      "agentRegistry": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0"
+    }
+  ]
+}

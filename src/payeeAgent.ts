@@ -6,7 +6,7 @@
 // Ported from the HSK AgentPay Relay payee; the HSP gateway checks are
 // replaced by Concordium-native settlement verification.
 import http from "node:http";
-import { TransactionHash } from "@concordium/web-sdk";
+import { CcdAmount, TransactionHash } from "@concordium/web-sdk";
 import { config } from "./config.js";
 import { loadAgentsState } from "./agents.js";
 import { getGrpcClient, loadTestnetAccount } from "./concordiumClient.js";
@@ -48,11 +48,27 @@ async function verifyCcdTransfer(txHashHex: string, payTo: string): Promise<Reco
   const status: any = await client.getBlockItemStatus(TransactionHash.fromHexString(txHashHex));
   const outcome = status?.outcome ?? status;
   const summary = outcome?.summary ?? outcome;
-  if (!summary || summary.type !== "accountTransfer") {
-    throw new Error(`Transaction ${txHashHex} is not an account transfer`);
+  // web-sdk v12 summary shape for a plain transfer:
+  //   { type: "accountTransaction", transactionType: "transfer",
+  //     transfer: { tag: "Transferred", amount: "<microCCD>", to: "<base58>" } }
+  if (
+    !summary ||
+    summary.type !== "accountTransaction" ||
+    (summary.transactionType !== "transfer" && summary.transactionType !== "transferWithMemo") ||
+    summary.rejectReason
+  ) {
+    throw new Error(`Transaction ${txHashHex} is not a successful account transfer`);
   }
-  const to = summary.transferTo?.toString?.() ?? String(summary.transferTo);
-  const amount = BigInt(summary.transferAmount?.microCcdAmount ?? summary.transferAmount ?? 0);
+  const to = summary.transfer?.to?.toString?.() ?? String(summary.transfer?.to ?? "");
+  // transfer.amount is a CcdAmount object in web-sdk v12 — convert via the
+  // SDK (its toString is a CCD decimal, not microCCD).
+  const rawAmount = summary.transfer?.amount;
+  const amount =
+    rawAmount == null
+      ? 0n
+      : typeof rawAmount === "object"
+        ? BigInt(CcdAmount.toMicroCcd(rawAmount).toString())
+        : BigInt(rawAmount);
   if (to !== payTo) throw new Error(`Transfer recipient ${to} != agentWallet ${payTo}`);
   if (amount < config.priceMicroCcd) {
     throw new Error(`Transfer amount ${amount} < price ${config.priceMicroCcd} microCCD`);
